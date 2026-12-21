@@ -1,0 +1,14 @@
+{
+  "name": "Garagely: fuel, costs and service reminders",
+  "short_name": "Garagely",
+  "description": "Log fill-ups and running costs, see your real fuel economy and cost per kilometre, and get reminded before services are due. Private and offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f4",
+  "theme_color": "#1f5d6b",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
