@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5d6b"/><stop offset="1" stop-color="#143f49"/></linearGradient>
+  </defs>
+  <rect width="1200" height="360" rx="28" fill="url(#g)"/>
+  <g transform="translate(70 92) scale(.34)">
+    <path d="M96 400V214L256 98l160 116v186" fill="none" stroke="#f3f5f4" stroke-width="34" stroke-linejoin="round"/>
+    <path d="M156 352v-40l26-62a24 24 0 0 1 22-15h104a24 24 0 0 1 22 15l26 62v40z" fill="#e0a526"/>
+    <circle cx="200" cy="356" r="26" fill="#f3f5f4"/><circle cx="312" cy="356" r="26" fill="#f3f5f4"/>
+  </g>
+  <text x="250" y="160" fill="#ffffff" font-size="64" font-weight="700">Garagely</text>
+  <text x="252" y="208" fill="#cfe5e9" font-size="26">Fuel, running costs and service reminders for your car</text>
+  <text x="252" y="246" fill="#cfe5e9" font-size="20">Private · works offline · English, Français, العربية</text>
+  <g transform="translate(860 70)">
+    <rect width="270" height="96" rx="16" fill="#ffffff" opacity=".12"/>
+    <text x="20" y="36" fill="#cfe5e9" font-size="17">Average economy</text>
+    <text x="20" y="74" fill="#ffffff" font-size="32" font-weight="700">6.5 L/100 km</text>
+    <rect y="116" width="270" height="96" rx="16" fill="#ffffff" opacity=".12"/>
+    <text x="20" y="152" fill="#cfe5e9" font-size="17">Oil change</text>
+    <rect x="186" y="134" width="66" height="26" rx="13" fill="#e0a526"/>
+    <text x="219" y="152" fill="#2b1d00" font-size="14" font-weight="700" text-anchor="middle">Soon</text>
+    <text x="20" y="190" fill="#ffffff" font-size="24" font-weight="700">in 820 km</text>
+  </g>
+  <polyline points="252,300 330,286 408,294 486,272 564,282 642,268 720,276 798,262" fill="none" stroke="#e0a526" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
