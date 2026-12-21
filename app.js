@@ -917,6 +917,15 @@
     cs.innerHTML = data.vehicles.map(function (x) { return '<option value="' + esc(x.id) + '"' + (v && x.id === v.id ? ' selected' : '') + '>' + esc(vehicleTitle(x)) + '</option>'; }).join('');
     $$('.tabs a').forEach(function (a) { if (a.getAttribute('data-route') === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $('.tabs').hidden = !v;
+    var due = v ? C.needsAttention(data, v.id, today()) : 0;
+    var remTab = $('.tabs a[data-route="reminders"]');
+    var badge = $('.badge', remTab);
+    if (due && !badge) { badge = document.createElement('span'); badge.className = 'badge'; remTab.appendChild(badge); }
+    if (badge) {
+      if (due) { badge.textContent = num(due); badge.setAttribute('aria-label', t('attentionN', { n: due })); badge.title = t('attentionN', { n: due }); }
+      else badge.remove();
+    }
+    document.title = (due ? '(' + due + ') ' : '') + t('pageTitle');
     $('#add-btn').hidden = !v;
     if (!v) { view.innerHTML = emptyView(); bindView(); return; }
     view.innerHTML = r === 'log' ? logView(v) : r === 'reminders' ? remindersView(v) : r === 'stats' ? statsView(v) : r === 'trip' ? tripView(v) : overviewView(v);

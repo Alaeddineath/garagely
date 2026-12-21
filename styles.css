@@ -86,6 +86,8 @@ kbd { font: 600 .72rem/1 var(--font); border: 1px solid var(--line); border-bott
 .tabs a { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: .92rem; }
 .tabs a svg { width: 18px; height: 18px; }
 .tabs a[aria-current="page"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.tabs a { position: relative; }
+.tabs .badge { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--amber); color: #1d1606; font-size: .72rem; font-weight: 700; line-height: 18px; text-align: center; }
 .top-tools { display: flex; align-items: center; gap: 6px; }
 .tabs[hidden] + .top-tools { margin-inline-start: auto; }
 .icon-btn {
@@ -337,6 +339,7 @@ main { max-width: 1060px; margin: 0 auto; padding: 22px max(16px, env(safe-area-
   .tabs a { flex-direction: column; gap: 2px; font-size: .72rem; padding: 6px 4px; flex: 1; text-align: center; border-radius: 12px; }
   .tabs a svg { width: 22px; height: 22px; }
   .tabs a[aria-current="page"] { box-shadow: none; background: var(--accent-soft); color: var(--accent); }
+  .tabs .badge { position: absolute; top: 2px; inset-inline-start: calc(50% + 6px); }
   .top-tools { margin-inline-start: auto; }
   body { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
   .fab { bottom: calc(82px + env(safe-area-inset-bottom)); }

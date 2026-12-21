@@ -414,6 +414,13 @@
   }
 
   // Marking a job done resets its clock from that day and reading.
+  // How many reminders want a look now: overdue, due soon, or likely due soon from the driving pace.
+  function needsAttention(state, vehicleId, today) {
+    return remindersFor(state, vehicleId, today).filter(function (x) {
+      return x.info.status === 'overdue' || x.info.status === 'soon' || x.info.likely;
+    }).length;
+  }
+
   function markDone(rem, date, odo) {
     rem.lastDate = date;
     if (odo != null) rem.lastOdo = odo;
@@ -529,7 +536,7 @@
     economy: economy, toLper100: toLper100, lowerIsBetter: lowerIsBetter, completeFill: completeFill, num: num,
     segments: segments, economySummary: economySummary, lastVsAvg: lastVsAvg,
     odoPoints: odoPoints, latestReading: latestReading, dailyKm: dailyKm, odoAt: odoAt, distanceBetween: distanceBetween, odoProblem: odoProblem,
-    reminderStatus: reminderStatus, remindersFor: remindersFor, sortReminders: sortReminders, markDone: markDone,
+    reminderStatus: reminderStatus, remindersFor: remindersFor, sortReminders: sortReminders, needsAttention: needsAttention, markDone: markDone,
     entries: entries, spend: spend, monthly: monthly, yearStats: yearStats, priceHistory: priceHistory, lastPrice: lastPrice,
     tripCost: tripCost, guessSettings: guessSettings, uid: uid, emptyState: emptyState, findVehicle: findVehicle, removeVehicle: removeVehicle,
     validState: validState, normalise: normalise, toCsv: toCsv, csvCell: csvCell, sampleState: sampleState

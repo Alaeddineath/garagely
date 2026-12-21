@@ -239,3 +239,13 @@ test('first-run units and currency follow the browser', () => {
   assert.equal(C.guessSettings(['fr-FR']).currency, 'EUR');
   assert.equal(C.guessSettings([]).currency, 'EUR');
 });
+
+test('needsAttention counts reminders that are overdue or coming up', () => {
+  const today = '2026-06-01';
+  const s = C.sampleState(today, 'EUR');
+  const id = s.vehicles[0].id;
+  const want = C.remindersFor(s, id, today).filter((x) => ['overdue', 'soon'].includes(x.info.status) || x.info.likely).length;
+  assert.equal(C.needsAttention(s, id, today), want);
+  assert.ok(want > 0, 'the sample car has something coming up');
+  assert.equal(C.needsAttention(C.emptyState(), 'nope', today), 0);
+});

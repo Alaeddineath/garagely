@@ -1,5 +1,5 @@
 /* Garagely service worker: keeps the app working with no connection. */
-var CACHE = 'garagely-v1';
+var CACHE = 'garagely-v2';
 var FILES = ['./', 'index.html', 'styles.css', 'core.js', 'i18n.js', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/maskable.svg'];
 
 self.addEventListener('install', function (e) {
